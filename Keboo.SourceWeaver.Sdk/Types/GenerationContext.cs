@@ -1,8 +1,10 @@
-﻿namespace Keboo.SourceWeaver.Sdk;
+﻿using Keboo.SourceWeaver.Sdk.Output;
+
+namespace Keboo.SourceWeaver.Sdk.Types;
 
 public class GenerationContext
 {
-    public string? Namespace { get; init; }
+    public NamespaceDefinition? Namespace { get; init; }
 
     private readonly List<GenerationOutput> _generatedOutputs = [];
     private GenerationOutput? _output;
@@ -14,7 +16,7 @@ public class GenerationContext
     /// Gets the shared output for the current target. It is emitted on success only if it
     /// contains a member or adds an interface to the target class.
     /// </summary>
-    public GenerationOutput Output => _output ??= FromCurrent();
+    public GenerationOutput Output => _output ??= CreateFromCurrent();
 
     public GenerationOutput NewOutput(GenerationOutput output)
     {
@@ -22,11 +24,11 @@ public class GenerationContext
         return output;
     }
 
-    public virtual GenerationOutput FromCurrent()
+    public virtual GenerationOutput CreateFromCurrent()
     {
         var rv = new GenerationOutput
         {
-            Namespace = Namespace
+            Namespace = Namespace?.Namespace
         };
         NewOutput(rv);
         return rv;

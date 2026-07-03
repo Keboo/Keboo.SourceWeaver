@@ -1,4 +1,5 @@
-﻿using Keboo.SourceWeaver.Sdk;
+﻿using Keboo.SourceWeaver.Sdk.Generators;
+using Keboo.SourceWeaver.Sdk.Types;
 
 using Microsoft.CodeAnalysis;
 
@@ -7,9 +8,9 @@ namespace SampleApp.Generators;
 [Generator(LanguageNames.CSharp)]
 public class NotifyPropertyChangedGenerator : ClassAttributeGenerator<NotifyPropertyChangedAttribute>
 {
-    public override GenerationResult Generate(GenerationClassContext context)
+    public override GenerationResult Generate(GenerationTypeContext context)
     {
-        if (context.ClassName.EndsWith("Foo"))
+        if (context.Type.Name.EndsWith("Foo"))
         {
             return GenerationResult.Skip;
         }

@@ -7,7 +7,7 @@ using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Testing;
 
-namespace Keboo.SourceWeaver.Sdk.Tests;
+namespace Keboo.SourceWeaver.Sdk.Tests.Generators;
 
 // work around until net11 is supported in Microsoft.CodeAnalysis.Testing
 public static class ReferenceAssemblyExtensions

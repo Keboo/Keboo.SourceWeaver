@@ -1,6 +1,9 @@
-﻿namespace Keboo.SourceWeaver.Sdk.Tests;
+﻿namespace Keboo.SourceWeaver.Sdk.Tests.Generators;
 
-using static Keboo.SourceWeaver.Sdk.Tests.PropertyOutputGeneratorTests;
+using Keboo.SourceWeaver.Sdk.Generators;
+using Keboo.SourceWeaver.Sdk.Types;
+
+using static Keboo.SourceWeaver.Sdk.Tests.Generators.PropertyOutputGeneratorTests;
 
 
 public class PropertyOutputGeneratorTests : SourceGeneratorTestBase<PropertyTestGenerator>
