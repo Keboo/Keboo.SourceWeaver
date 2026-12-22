@@ -9,6 +9,19 @@ using Microsoft.CodeAnalysis.Testing;
 
 namespace Keboo.SourceWeaver.Sdk.Tests;
 
+// work around until net11 is supported in Microsoft.CodeAnalysis.Testing
+public static class ReferenceAssemblyExtensions
+{
+    private static readonly Lazy<ReferenceAssemblies> _net110 = new(static () => new ReferenceAssemblies(
+        "net11.0",
+        new PackageIdentity("Microsoft.NETCore.App.Ref", "11.0.0"),
+        Path.Combine("ref", "net11.0")));
+    extension(ReferenceAssemblies.Net)
+    {
+        public static ReferenceAssemblies Net110 => _net110.Value;
+    }
+}
+
 public static class CSharpSourceGeneratorVerifier<TSourceGenerator>
     where TSourceGenerator : IIncrementalGenerator, new()
 {
@@ -16,7 +29,7 @@ public static class CSharpSourceGeneratorVerifier<TSourceGenerator>
     {
         public Test()
         {
-            ReferenceAssemblies = ReferenceAssemblies.Net.Net100;
+            ReferenceAssemblies = ReferenceAssemblies.Net.Net110;
         }
 
         public void SetGlobalOption(string key, string value)
