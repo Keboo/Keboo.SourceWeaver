@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
     <IsPublishable>false</IsPublishable>
     <IsPackable>false</IsPackable>
@@ -21,6 +21,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Keboo.SourceWeaver.Sdk\Keboo.SourceWeaver.Sdk.csproj" />
+    <ProjectReference Include="..\Keboo.SourceWeaver.Generators\Keboo.SourceWeaver.Generators.csproj"
+                      OutputItemType="Analyzer" />
   </ItemGroup>
 
   <ItemGroup>

@@ -9,6 +9,8 @@
   <ItemGroup>
     <AdditionalFiles Include="AnalyzerReleases.Shipped.md" />
     <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
+    <Compile Remove="Templates\*.cs" />
+    <EmbeddedResource Include="Templates\*.cs" />
   </ItemGroup>
 
   <ItemGroup>
