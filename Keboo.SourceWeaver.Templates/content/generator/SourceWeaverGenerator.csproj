@@ -10,8 +10,19 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Keboo.SourceWeaver.Sdk" Version="SOURCEWEAVER_VERSION" PrivateAssets="all" />
+    <PackageReference Include="Keboo.SourceWeaver.Sdk" Version="SOURCEWEAVER_VERSION" PrivateAssets="all" GeneratePathProperty="true" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="ROSLYN_VERSION" PrivateAssets="all" />
   </ItemGroup>
+
+  <Target Name="ExposeSourceWeaverAnalyzerDependency" BeforeTargets="GetTargetPathWithTargetPlatformMoniker">
+    <PropertyGroup>
+      <_SourceWeaverAnalyzerDependency>$(PkgKeboo_SourceWeaver_Sdk)\lib\netstandard2.0\Keboo.SourceWeaver.Sdk.dll</_SourceWeaverAnalyzerDependency>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(_SourceWeaverAnalyzerDependency)')"
+           Text="The SourceWeaver SDK assembly was not found. Restore the generator project's packages before building its consumer." />
+    <ItemGroup>
+      <TargetPathWithTargetPlatformMoniker Include="$(_SourceWeaverAnalyzerDependency)" />
+    </ItemGroup>
+  </Target>
 
 </Project>

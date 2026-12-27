@@ -11,7 +11,9 @@ dotnet build Demo.Generators
 
 The generated `netstandard2.0` project uses NuGet references instead of requiring a checkout of
 SourceWeaver. Its `GreetingGenerator` reads `Greeting.txt` as an additional file and generates a
-`Greeting.Message` constant.
+`Greeting.Message` constant. When a consumer references the project as an analyzer, the generator
+project also supplies the SourceWeaver SDK assembly to the compiler. The consumer does not need
+its own SourceWeaver package reference.
 
 To try it from a sibling application, add this to the application's project file:
 
