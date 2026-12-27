@@ -21,6 +21,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Keboo.SourceWeaver.Sdk\Keboo.SourceWeaver.Sdk.csproj" />
+    <ProjectReference Include="..\Keboo.SourceWeaver.Generators\Keboo.SourceWeaver.Generators.csproj"
+                      OutputItemType="Analyzer" />
   </ItemGroup>
 
   <ItemGroup>

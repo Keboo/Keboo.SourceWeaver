@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <AdditionalFiles Include="Models.json;Models.jsonl" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\SampleApp.Generators\SampleApp.Generators.csproj">
       <OutputItemType>Analyzer</OutputItemType>
     </ProjectReference>

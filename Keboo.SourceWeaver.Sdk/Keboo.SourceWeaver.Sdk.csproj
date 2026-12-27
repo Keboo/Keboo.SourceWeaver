@@ -5,6 +5,11 @@
     <Version>0.0.1</Version>
   </PropertyGroup>
 
+  <ItemGroup>
+    <AdditionalFiles Include="AnalyzerReleases.Shipped.md" />
+    <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
+  </ItemGroup>
+
   <ItemGroup Label="NuGet">
     <!-- 
     Ensure the icon is included in the NuGet package
@@ -17,6 +22,9 @@
     https://learn.microsoft.com/nuget/reference/msbuild-targets#packagereadmefile
     -->
     <None Include="..\NuGetPackageReadme.md" Pack="true" PackagePath="\" />
+
+    <None Include="..\Keboo.SourceWeaver.Generators\bin\$(Configuration)\netstandard2.0\Keboo.SourceWeaver.Generators.dll"
+          Pack="true" PackagePath="analyzers\dotnet\cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -28,6 +36,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Keboo.SourceWeaver.Generators\Keboo.SourceWeaver.Generators.csproj" />
+    <ProjectReference Include="..\Keboo.SourceWeaver.Generators\Keboo.SourceWeaver.Generators.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all" />
   </ItemGroup>
 </Project>
