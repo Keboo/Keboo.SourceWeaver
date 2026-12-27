@@ -18,6 +18,7 @@
   <Project Path="Keboo.SourceWeaver.Generators/Keboo.SourceWeaver.Generators.csproj" Id="966b1368-50f7-4718-9b8f-d965a3e78387" />
   <Project Path="Keboo.SourceWeaver.Sdk.Tests/Keboo.SourceWeaver.Sdk.Tests.csproj" />
   <Project Path="Keboo.SourceWeaver.Sdk/Keboo.SourceWeaver.Sdk.csproj" />
+  <Project Path="Keboo.SourceWeaver.Templates/Keboo.SourceWeaver.Templates.csproj" />
   <Project Path="SampleApp.Generators/SampleApp.Generators.csproj" Id="6e8134d3-d0b7-4c9b-a644-2d57100fbb74" />
   <Project Path="SampleApp/SampleApp.csproj" Id="a34f3a00-63db-43b9-9651-39d5e3afafde" />
 </Solution>

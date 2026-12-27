@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Keboo",
+  "classifications": ["Roslyn", "Source Generator", "Analyzer"],
+  "identity": "Keboo.SourceWeaver.Templates",
+  "name": "Keboo.SourceWeaver Templates",
+  "description": "Templates for getting started with Keboo.SourceWeaver.",
+  "shortName": "keboo.sourceweaver",
+  "sourceName": "SourceWeaverGenerator",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  }
+}

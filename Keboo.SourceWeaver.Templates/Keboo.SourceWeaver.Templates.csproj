@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Version>$(SourceWeaverVersion)</Version>
+    <PackageId>Keboo.SourceWeaver.Templates</PackageId>
+    <PackageType>Template</PackageType>
+    <Title>Keboo.SourceWeaver Templates</Title>
+    <Authors>Keboo</Authors>
+    <Description>Scaffold a C# project using the Keboo.SourceWeaver SDK.</Description>
+    <PackageTags>dotnet-new;templates;roslyn;source-generator;analyzer</PackageTags>
+    <RepositoryUrl>https://github.com/Keboo/Keboo.SourceWeaver</RepositoryUrl>
+    <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeSymbols>false</IncludeSymbols>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackGeneratorProject</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md;..\Keboo.SourceWeaver.Sdk\NuGetIcon.png" Pack="true" PackagePath="\" />
+    <None Include="content\**\*" Exclude="content\**\bin\**;content\**\obj\**;content\**\*.csproj"
+          Pack="true" PackagePath="content\" />
+  </ItemGroup>
+
+  <Target Name="PackGeneratorProject">
+    <PropertyGroup>
+      <_GeneratorProject>$(IntermediateOutputPath)SourceWeaverGenerator.csproj</_GeneratorProject>
+    </PropertyGroup>
+    <ItemGroup>
+      <_RoslynPackageVersion Include="@(PackageVersion)" Condition="'%(PackageVersion.Identity)' == 'Microsoft.CodeAnalysis.CSharp'" />
+    </ItemGroup>
+    <Error Condition="'@(_RoslynPackageVersion->'%(Version)')' == ''"
+           Text="The template requires a centrally defined Microsoft.CodeAnalysis.CSharp package version." />
+    <Copy SourceFiles="content\generator\SourceWeaverGenerator.csproj" DestinationFiles="$(_GeneratorProject)" />
+    <XmlPoke XmlInputPath="$(_GeneratorProject)" Query="/Project/ItemGroup/PackageReference[@Include='Keboo.SourceWeaver.Sdk']/@Version"
+             Value="$(PackageVersion)" />
+    <XmlPoke XmlInputPath="$(_GeneratorProject)" Query="/Project/ItemGroup/PackageReference[@Include='Microsoft.CodeAnalysis.CSharp']/@Version"
+             Value="@(_RoslynPackageVersion->'%(Version)')" />
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(_GeneratorProject)" PackagePath="content/generator/SourceWeaverGenerator.csproj" />
+    </ItemGroup>
+  </Target>
+
+</Project>
