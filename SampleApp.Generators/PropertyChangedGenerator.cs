@@ -9,9 +9,7 @@ public class PropertyChangedGenerator : PropertyAttributeGenerator<PropertyChang
 {
     public override GenerationResult Generate(GenerationPropertyContext context)
     {
-        var output = context.FromCurrent();
-
-        output.AddClassMember($$"""
+        context.Output.AddClassMember($$"""
             public partial {{context.PropertyType}} {{context.PropertyName}}
             {
                 get => field;

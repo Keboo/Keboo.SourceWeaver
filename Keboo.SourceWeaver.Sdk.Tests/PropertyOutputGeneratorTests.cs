@@ -12,9 +12,7 @@ public class PropertyOutputGeneratorTests : SourceGeneratorTestBase<PropertyTest
     {
         public override GenerationResult Generate(GenerationPropertyContext context)
         {
-            var output = context.FromCurrent();
-
-            output.AddClassMember($$"""
+            context.Output.AddClassMember($$"""
             {{context.PropertyAccessModifier:+}}partial {{context.PropertyType}} {{context.PropertyName}}
             {
                 get => field;

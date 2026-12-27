@@ -42,7 +42,7 @@ namespace Keboo.SourceWeaver.Sdk
                     int index = 0;
                     foreach (var element in document.RootElement.EnumerateArray())
                     {
-                        GenerateRecord(context, element.GetRawText(), location, $"record at index {index}");
+                        GenerateRecord(context, element.GetRawText(), location, $"record at index {index}", index);
                         index++;
                     }
                 }

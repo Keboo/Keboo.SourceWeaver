@@ -40,8 +40,7 @@ public abstract class AttributeGenerator<TAttribute, TContext> : IIncrementalGen
                     {
                         IndentingStringBuilder sb = new();
                         outputItem.WriteOutput(sb);
-                        //TODO: Distinct hint names
-                        rv.Add(new GenerationOutputResult(hintName, sb.ToString()));
+                        rv.Add(new GenerationOutputResult(outputItem.HintName ?? hintName, sb.ToString()));
                     }
 
                     return rv;

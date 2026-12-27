@@ -13,8 +13,22 @@ internal class JsonFileSourceGeneratorTests : SourceGeneratorTestBase<ClassGener
 
     public class ClassGenerator : JsonFileSourceGenerator<ClassDefinition>
     {
-        protected override void Generate(SourceProductionContext context, ClassDefinition record, Location location) =>
-            context.AddSource($"{record.Name}.g.cs", $"internal class {record.Name} {{ }}");
+        protected override GenerationResult Generate(GenerationContext<ClassDefinition> context)
+        {
+            var name = context.Input.Name;
+            if (name == "Skipped")
+            {
+                return GenerationResult.Skip;
+            }
+
+            if (context.Path != "/default.json")
+            {
+                context.Output.HintName = $"{name}.g.cs";
+            }
+
+            context.Output.AddNamespaceMember($"internal class {name} {{ }}");
+            return GenerationResult.Success;
+        }
     }
 
     [Test]
@@ -82,6 +96,22 @@ internal class JsonFileSourceGeneratorTests : SourceGeneratorTestBase<ClassGener
     }
 
     [Test]
+    public async Task UsesDistinctDefaultHintNamesForRecordsFromTheSameArray()
+    {
+        var result = CSharpGeneratorDriver.Create(
+                [new ClassGenerator().AsSourceGenerator()],
+                [new TextAdditionalFile("/default.json", """[{"Name":"First"},{"Name":"Skipped"},{"Name":"Second"}]""")])
+            .RunGenerators(CSharpCompilation.Create("Test"), CT)
+            .GetRunResult();
+
+        var sources = result.Results.Single().GeneratedSources;
+        await Assert.That(result.Diagnostics).IsEmpty();
+        await Assert.That(sources.Select(source => source.HintName).Distinct().Count()).IsEqualTo(2);
+        await Assert.That(sources.Select(source => source.SourceText.ToString().Trim()).ToArray())
+            .IsEquivalentTo(["internal class First { }", "internal class Second { }"]);
+    }
+
+    [Test]
     public async Task ReportsUnreadableAdditionalFileAtItsPath()
     {
         var result = CSharpGeneratorDriver
@@ -96,7 +126,7 @@ internal class JsonFileSourceGeneratorTests : SourceGeneratorTestBase<ClassGener
     }
 
     private (string FileName, SourceText SourceText) GeneratedClass(string name) =>
-        GetSourceFile($"internal class {name} {{ }}", $"{name}.g.cs");
+        GetSourceFile($"internal class {name} {{ }}{Environment.NewLine}", $"{name}.g.cs");
 
     private sealed class UnreadableAdditionalFile : AdditionalText
     {

@@ -2,6 +2,17 @@
 
 public class GenerationOutput
 {
+    private string? _hintName;
+
+    /// <summary>Gets or sets the hint name for this output. A null value uses the generator's default.</summary>
+    public string? HintName
+    {
+        get => _hintName;
+        set => _hintName = value is null || !string.IsNullOrWhiteSpace(value)
+            ? value
+            : throw new ArgumentException("A hint name cannot be blank.", nameof(value));
+    }
+
     private readonly List<string> _usingStatements = [];
     public IReadOnlyList<string> UsingStatements => _usingStatements;
     public void AddUsing(string usingStatement) => _usingStatements.Add(usingStatement);
@@ -16,12 +27,33 @@ public class GenerationOutput
     public void AddClassMember(string member) => _classMembers.Add(member);
     public void AddClassMember(WhitespaceInterpolatedStringHandler member) => _classMembers.Add(member.ToString());
 
+    private readonly List<string> _classInterfaces = [];
+
+    /// <summary>Adds an interface to the generated partial class. Requires <see cref="ClassName"/>.</summary>
+    public void AddClassInterface(string interfaceName)
+    {
+        if (string.IsNullOrWhiteSpace(interfaceName))
+        {
+            throw new ArgumentException("An interface name is required.", nameof(interfaceName));
+        }
+
+        _classInterfaces.Add(interfaceName);
+    }
+
+    internal bool HasContent => NamespaceMembers.Count > 0 || ClassMembers.Count > 0 || _classInterfaces.Count > 0;
+
     internal void WriteOutput(IndentingStringBuilder sb)
     {
-        if (ClassMembers.Count == 0 && NamespaceMembers.Count == 0)
+        if (!HasContent)
         {
             return;
         }
+
+        if (_classInterfaces.Count > 0 && ClassName is null)
+        {
+            throw new InvalidOperationException("A class name is required to add a class interface.");
+        }
+
         foreach (var usingStatement in UsingStatements)
         {
             sb.AppendLine(usingStatement);
@@ -39,9 +71,10 @@ public class GenerationOutput
             sb.AppendLines(member);
         }
 
-        if (ClassMembers.Count > 0 && ClassName is not null)
+        if (ClassName is not null && (ClassMembers.Count > 0 || _classInterfaces.Count > 0))
         {
-            sb.AppendLine($"partial class {ClassName}");
+            var interfaces = _classInterfaces.Count == 0 ? "" : $" : {string.Join(", ", _classInterfaces)}";
+            sb.AppendLine($"partial class {ClassName}{interfaces}");
             sb.AppendLine("{");
             sb.Indent();
             foreach (var member in ClassMembers)
