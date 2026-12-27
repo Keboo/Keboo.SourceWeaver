@@ -42,13 +42,13 @@ namespace Keboo.SourceWeaver.Sdk
                     int index = 0;
                     foreach (var element in document.RootElement.EnumerateArray())
                     {
-                        GenerateRecord(context, () => JsonSerializer.Deserialize<TRoot>(element.GetRawText()), location, $"record at index {index}");
+                        GenerateRecord(context, element.GetRawText(), location, $"record at index {index}");
                         index++;
                     }
                 }
                 else
                 {
-                    GenerateRecord(context, () => JsonSerializer.Deserialize<TRoot>(document.RootElement.GetRawText()), location, "record");
+                    GenerateRecord(context, document.RootElement.GetRawText(), location, "record");
                 }
             }
         }

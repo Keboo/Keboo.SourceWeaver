@@ -18,18 +18,19 @@ namespace Keboo.SourceWeaver.Sdk
 
         protected abstract void Generate(SourceProductionContext context, TRoot record, Location location);
 
-        private protected void GenerateRecord(SourceProductionContext context, Func<TRoot> deserialize, Location location, string description)
+        private protected void GenerateRecord(SourceProductionContext context, string content, Location location, string description)
         {
             context.CancellationToken.ThrowIfCancellationRequested();
 
             TRoot record;
             try
             {
-                record = deserialize();
-                if (ReferenceEquals(record, null))
+                var value = JsonSerializer.Deserialize<TRoot>(content);
+                if (ReferenceEquals(value, null))
                 {
                     throw new JsonException("Expected a non-null record.");
                 }
+                record = value;
             }
             catch (JsonException exception)
             {

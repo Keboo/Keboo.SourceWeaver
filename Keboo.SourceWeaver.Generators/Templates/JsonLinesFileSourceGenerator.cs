@@ -2,7 +2,6 @@
 #nullable enable
 using System;
 using System.IO;
-using System.Text.Json;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
@@ -22,8 +21,7 @@ namespace Keboo.SourceWeaver.Sdk
                 var content = line.ToString();
                 if (!string.IsNullOrWhiteSpace(content))
                 {
-                    GenerateRecord(context, () => JsonSerializer.Deserialize<TRoot>(content),
-                        GetLocation(path, text, line.Span), "record");
+                    GenerateRecord(context, content, GetLocation(path, text, line.Span), "record");
                 }
             }
         }
