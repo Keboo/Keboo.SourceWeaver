@@ -16,9 +16,19 @@ namespace Keboo.SourceWeaver.Sdk
 
         private protected JsonRecordSourceGenerator() { }
 
-        protected abstract void Generate(SourceProductionContext context, TRoot record, Location location);
+        protected virtual GenerationResult Generate(GenerationContext<TRoot> context)
+        {
+            Generate(context.ProductionContext, context.Input, context.Location);
+            return GenerationResult.Success;
+        }
 
-        private protected void GenerateRecord(SourceProductionContext context, string content, Location location, string description)
+        protected virtual void Generate(SourceProductionContext context, TRoot record, Location location) =>
+            throw new NotImplementedException("Override Generate(GenerationContext<TRoot>) to generate output.");
+
+        private protected void GenerateRecord(SourceProductionContext context, string content, Location location, string description) =>
+            GenerateRecord(context, content, location, description, ordinal: 0);
+
+        private protected void GenerateRecord(SourceProductionContext context, string content, Location location, string description, int ordinal)
         {
             context.CancellationToken.ThrowIfCancellationRequested();
 
@@ -38,7 +48,7 @@ namespace Keboo.SourceWeaver.Sdk
                 return;
             }
 
-            Generate(context, record, location);
+            GenerateInput(context, record, location, Generate, ordinal);
         }
 
         private protected static void ReportInvalidJson(SourceProductionContext context, Location location, string description, JsonException exception) =>

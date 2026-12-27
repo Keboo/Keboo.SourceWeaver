@@ -1,5 +1,40 @@
 # Keboo.SourceWeaver.Sdk
 
+## Generate source from an attribute
+
+Derive from `ClassAttributeGenerator<TAttribute>` or `PropertyAttributeGenerator<TAttribute>` and
+register your generator with `[Generator(LanguageNames.CSharp)]`. In `Generate`, write to
+`context.Output`. It uses the target namespace and wraps class members in a partial declaration
+of the target class. Use `AddNamespaceMember` for declarations that belong outside that class.
+
+For example, a `ClassAttributeGenerator<NotifyPropertyChangedAttribute>` can generate an
+interface and its event together without writing the partial class declaration:
+
+```csharp
+public override GenerationResult Generate(GenerationClassContext context)
+{
+    context.Output.AddUsing("using System.ComponentModel;");
+    context.Output.AddClassInterface("INotifyPropertyChanged");
+    context.Output.AddClassMember("public event PropertyChangedEventHandler? PropertyChanged;");
+    return GenerationResult.Success;
+}
+```
+
+Property generators use the same `context.Output.AddClassMember(...)` API and can interpolate
+`context.PropertyType` and `context.PropertyName` into a raw string. Each target has one shared
+default output, so helpers can contribute to the same file. Set `context.Output.HintName` to
+override the generator's default hint name. Return `GenerationResult.Skip` to
+discard the output. An empty default output (including one with only `using` directives) is not emitted.
+
+## Generate source from an additional file
+
+Derive from `AdditionalFilesSourceGenerator` and override
+`protected GenerationResult Generate(GenerationFileContext context)`. Use `context.Path` and
+`context.Text` to read the input and the same `context.Output` API to build the source.
+Return `GenerationResult.Success` to emit it or `GenerationResult.Skip` to discard it.
+The SDK derives a hint name from the input; set `context.Output.HintName` to supply your own unique name.
+Use `context.ReportDiagnostic(...)` to report an error, even if you skip output.
+
 ## Generate source from JSON or JSON Lines
 
 In your **source-generator project**, reference `Keboo.SourceWeaver.Sdk` and
@@ -9,9 +44,12 @@ package reference. The SDK does not install `System.Text.Json`.
 
 Derive from `JsonFileSourceGenerator<TRecord>` for `.json`, or from
 `JsonLinesFileSourceGenerator<TRecord>` for `.jsonl`. To support both formats, register one concrete
-`internal` generator per format using `[Generator(LanguageNames.CSharp)]`. Both share the same
-`Generate(SourceProductionContext, TRecord, Location)` override; it runs once per deserialized
-record. Use a unique hint name for every call to `AddSource` within a generator.
+`internal` generator per format using `[Generator(LanguageNames.CSharp)]`. Both call
+`protected GenerationResult Generate(GenerationContext<TRecord> context)` once per
+deserialized record. Read the record from `context.Input` and use `context.Location` for
+diagnostics. Each record gets its own output and default hint name.
+
+The older three-parameter `Generate` overrides still work for both raw files and JSON records.
 
 If you distribute your own generator, its compiler host must be able to load `System.Text.Json`
 and its dependencies. If the host doesn't provide a compatible version, package the required

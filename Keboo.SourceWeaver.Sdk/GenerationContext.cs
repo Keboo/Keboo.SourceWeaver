@@ -5,10 +5,22 @@ public class GenerationContext
     public string? Namespace { get; init; }
 
     private readonly List<GenerationOutput> _generatedOutputs = [];
-    internal IReadOnlyList<GenerationOutput> GeneratedOutputs => _generatedOutputs;
+    private GenerationOutput? _output;
 
-    public void AddOutput(GenerationOutput output)
-        => _generatedOutputs.Add(output);
+    internal IEnumerable<GenerationOutput> GeneratedOutputs =>
+        _generatedOutputs.Where(output => output != _output || output.HasContent);
+
+    /// <summary>
+    /// Gets the shared output for the current target. It is emitted on success only if it
+    /// contains a member or adds an interface to the target class.
+    /// </summary>
+    public GenerationOutput Output => _output ??= FromCurrent();
+
+    public GenerationOutput NewOutput(GenerationOutput output)
+    {
+        _generatedOutputs.Add(output);
+        return output;
+    }
 
     public virtual GenerationOutput FromCurrent()
     {
@@ -16,7 +28,7 @@ public class GenerationContext
         {
             Namespace = Namespace
         };
-        AddOutput(rv);
+        NewOutput(rv);
         return rv;
     }
 }

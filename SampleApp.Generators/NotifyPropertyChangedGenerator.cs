@@ -14,14 +14,9 @@ public class NotifyPropertyChangedGenerator : ClassAttributeGenerator<NotifyProp
             return GenerationResult.Skip;
         }
 
-        GenerationOutput output = context.FromCurrent();
-        output.AddUsing("using System.ComponentModel;");
-        output.AddNamespaceMember($$"""
-            partial class {{context.ClassName}} : INotifyPropertyChanged
-            {
-                public event PropertyChangedEventHandler? PropertyChanged;
-            }
-            """);
+        context.Output.AddUsing("using System.ComponentModel;");
+        context.Output.AddClassInterface("INotifyPropertyChanged");
+        context.Output.AddClassMember("public event PropertyChangedEventHandler? PropertyChanged;");
 
         return GenerationResult.Success;
     }

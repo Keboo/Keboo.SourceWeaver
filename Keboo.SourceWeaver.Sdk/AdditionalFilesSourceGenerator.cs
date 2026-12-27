@@ -11,7 +11,25 @@ public abstract class AdditionalFilesSourceGenerator : IIncrementalGenerator
 
     protected virtual Func<AdditionalText, bool> AdditionalFileSelector { get; } = static _ => true;
 
-    protected abstract void Generate(SourceProductionContext context, string path, SourceText text);
+    protected virtual GenerationResult Generate(GenerationFileContext context)
+    {
+        Generate(context.ProductionContext, context.Path, context.Text);
+        return GenerationResult.Success;
+    }
+
+    protected virtual void Generate(SourceProductionContext context, string path, SourceText text) =>
+        throw new NotImplementedException("Override Generate(GenerationFileContext) to generate output.");
+
+    protected static void GenerateInput<TInput>(
+        SourceProductionContext context,
+        TInput input,
+        Location location,
+        Func<GenerationContext<TInput>, GenerationResult> generate,
+        int ordinal)
+    {
+        var generationContext = new GenerationContext<TInput>(context, input, location, ordinal);
+        generationContext.WriteOutput(generate(generationContext));
+    }
 
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
@@ -19,15 +37,15 @@ public abstract class AdditionalFilesSourceGenerator : IIncrementalGenerator
         context.RegisterSourceOutput(files, (productionContext, file) =>
         {
             var text = file.GetText(productionContext.CancellationToken);
+            var location = Location.Create(file.Path, default, new LinePositionSpan(default, default));
             if (text is null)
             {
-                var position = new LinePosition(0, 0);
-                var location = Location.Create(file.Path, default, new LinePositionSpan(position, position));
                 productionContext.ReportDiagnostic(Diagnostic.Create(UnreadableFile, location, file.Path));
                 return;
             }
 
-            Generate(productionContext, file.Path, text);
+            var generationContext = new GenerationFileContext(productionContext, text, location);
+            generationContext.WriteOutput(Generate(generationContext));
         });
     }
 }
