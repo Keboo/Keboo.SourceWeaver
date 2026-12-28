@@ -1,4 +1,4 @@
-﻿namespace Keboo.SourceWeaver.Sdk;
+﻿namespace Keboo.SourceWeaver.Sdk.Output;
 
 public class GenerationOutput
 {

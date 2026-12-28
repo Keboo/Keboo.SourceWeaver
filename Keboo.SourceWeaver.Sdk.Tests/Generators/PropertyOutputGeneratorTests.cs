@@ -1,6 +1,9 @@
-﻿namespace Keboo.SourceWeaver.Sdk.Tests;
+﻿namespace Keboo.SourceWeaver.Sdk.Tests.Generators;
 
-using static Keboo.SourceWeaver.Sdk.Tests.PropertyOutputGeneratorTests;
+using Keboo.SourceWeaver.Sdk.Generators;
+using Keboo.SourceWeaver.Sdk.Types;
+
+using static Keboo.SourceWeaver.Sdk.Tests.Generators.PropertyOutputGeneratorTests;
 
 
 public class PropertyOutputGeneratorTests : SourceGeneratorTestBase<PropertyTestGenerator>
@@ -34,7 +37,7 @@ public class PropertyOutputGeneratorTests : SourceGeneratorTestBase<PropertyTest
     public async Task WhenPropertyAttributeIsApplied_ItGeneratesPartialPropertyImplementation()
     {
         await TestGenerator("""
-            using static Keboo.SourceWeaver.Sdk.Tests.PropertyOutputGeneratorTests;
+            using static Keboo.SourceWeaver.Sdk.Tests.Generators.PropertyOutputGeneratorTests;
 
             namespace Test;
 
@@ -72,7 +75,7 @@ public class PropertyOutputGeneratorTests : SourceGeneratorTestBase<PropertyTest
     public async Task WhenPropertyIsPrivate_ItGeneratesPartialPropertyImplementation()
     {
         await TestGenerator("""
-            using static Keboo.SourceWeaver.Sdk.Tests.PropertyOutputGeneratorTests;
+            using static Keboo.SourceWeaver.Sdk.Tests.Generators.PropertyOutputGeneratorTests;
 
             namespace Test;
 
@@ -110,7 +113,7 @@ public class PropertyOutputGeneratorTests : SourceGeneratorTestBase<PropertyTest
     public async Task WhenPropertyHasNoAccessModifier_ItGeneratesPartialPropertyImplementation()
     {
         await TestGenerator("""
-            using static Keboo.SourceWeaver.Sdk.Tests.PropertyOutputGeneratorTests;
+            using static Keboo.SourceWeaver.Sdk.Tests.Generators.PropertyOutputGeneratorTests;
 
             namespace Test;
 

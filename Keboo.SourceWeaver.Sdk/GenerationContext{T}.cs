@@ -1,6 +1,8 @@
 using System.Security.Cryptography;
 using System.Text;
 
+using Keboo.SourceWeaver.Sdk.Output;
+
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 

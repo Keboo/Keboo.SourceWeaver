@@ -11,7 +11,7 @@ For example, a `ClassAttributeGenerator<NotifyPropertyChangedAttribute>` can gen
 interface and its event together without writing the partial class declaration:
 
 ```csharp
-public override GenerationResult Generate(GenerationClassContext context)
+public override GenerationResult Generate(GenerationTypeContext context)
 {
     context.Output.AddUsing("using System.ComponentModel;");
     context.Output.AddClassInterface("INotifyPropertyChanged");
@@ -34,6 +34,26 @@ Derive from `AdditionalFilesSourceGenerator` and override
 Return `GenerationResult.Success` to emit it or `GenerationResult.Skip` to discard it.
 The SDK derives a hint name from the input; set `context.Output.HintName` to supply your own unique name.
 Use `context.ReportDiagnostic(...)` to report an error, even if you skip output.
+
+## Generate source from the types in a project
+
+Derive from `Keboo.SourceWeaver.Sdk.Generators.AssemblyTypeGenerator`, register the concrete
+generator with `[Generator(LanguageNames.CSharp)]`, and override `Generate(AssemblyTypeContext)`.
+`context.AssemblyTypes` contains the C# types declared in the project, including nested types and
+records. Partial declarations appear as a single type with properties from all its parts.
+Referenced assemblies are not scanned.
+
+Use ``context.GetTypeDefinition("System.Collections.Generic.List`1")`` to look up a type in the
+compilation or its references. The lookup returns `null` if no unique match can be resolved.
+Compare the result with `property.PropertyType.OriginalDefinition` to match constructed types
+such as `List<Person>`, and use `property.GenericTypeArguments` to read their arguments.
+
+Write to `context.Output` for a single file, or call `context.CreateFromCurrent()` for each file
+to emit, then return `GenerationResult.Success`.
+Set `output.Namespace` if the generated code belongs in a namespace; the assembly itself has no
+single namespace. Outputs receive distinct default hint names; set `output.HintName` to supply
+your own unique name. Empty outputs and `GenerationResult.Skip` emit nothing.
+See the [entity service generator](SampleApp.Generators/EntityServiceGenerator.cs) for a complete example.
 
 ## Generate source from JSON or JSON Lines
 

@@ -1,4 +1,5 @@
-﻿using Keboo.SourceWeaver.Sdk;
+﻿using Keboo.SourceWeaver.Sdk.Generators;
+using Keboo.SourceWeaver.Sdk.Types;
 
 using Microsoft.CodeAnalysis;
 

@@ -1,3 +1,7 @@
+using Keboo.SourceWeaver.Sdk.Generators;
+using Keboo.SourceWeaver.Sdk.Tests.Generators;
+using Keboo.SourceWeaver.Sdk.Types;
+
 namespace Keboo.SourceWeaver.Sdk.Tests;
 
 using static Keboo.SourceWeaver.Sdk.Tests.ClassOutputTests;
@@ -9,24 +13,24 @@ public class ClassOutputTests : SourceGeneratorTestBase<OutputTestGenerator>
 
     public class OutputTestGenerator : ClassAttributeGenerator<OutputTestAttribute>
     {
-        public override GenerationResult Generate(GenerationClassContext context)
+        public override GenerationResult Generate(GenerationTypeContext context)
         {
             context.Output.AddUsing("using System.ComponentModel;");
-            if (context.ClassName == "Empty")
+            if (context.Type.Name == "Empty")
             {
                 return GenerationResult.Success;
             }
 
             context.Output.AddClassInterface("IMarker");
-            if (context.ClassName == "InterfacesOnly")
+            if (context.Type.Name == "InterfacesOnly")
             {
                 return GenerationResult.Success;
             }
 
-            context.Output.HintName = $"{context.ClassName}.g.cs";
+            context.Output.HintName = $"{context.Type.Name}.g.cs";
             context.Output.AddClassInterface("INotifyPropertyChanged");
             context.Output.AddClassMember("public event PropertyChangedEventHandler PropertyChanged;");
-            return context.ClassName == "Skipped" ? GenerationResult.Skip : GenerationResult.Success;
+            return context.Type.Name == "Skipped" ? GenerationResult.Skip : GenerationResult.Success;
         }
     }
 
