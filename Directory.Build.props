@@ -12,7 +12,7 @@ See: https://learn.microsoft.com/visualstudio/msbuild/customize-your-build
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>14</LangVersion>
-    <SourceWeaverVersion>0.0.2</SourceWeaverVersion>
+    <SourceWeaverVersion>0.0.3</SourceWeaverVersion>
     <AccelerateBuildsInVisualStudio>true</AccelerateBuildsInVisualStudio>
     <!-- 
     If you you like to see source generated files saved to disk you can enable the following:
@@ -35,17 +35,18 @@ See: https://learn.microsoft.com/visualstudio/msbuild/customize-your-build
     https://learn.microsoft.com/nuget/create-packages/package-authoring-best-practices#package-metadata
    -->
   <PropertyGroup Label="NuGet Details">
-    <Title>CHANGEME: Keboo.NuGet</Title>
-    <Authors>CHANGEME: Keboo.Template</Authors>
-    <Description>CHANGEME: A library generated from Keboo's template. https://github.com/Keboo/DotnetTemplates</Description>
+    <Title>Keboo Source Weaver</Title>
+    <Authors>Keboo</Authors>
+    <Description>SDK for building C# source generators and analyzers.</Description>
     <Copyright>Copyright © 2026-$([System.DateTime]::Now.ToString("yyyy"))</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <!-- Both packages use the 128x128 NuGetIcon.png derived from Assets/icon.png. -->
     <PackageIcon>NuGetIcon.png</PackageIcon>
-    <RepositoryUrl>https://github.com/CHANGEME_RepoOwner/CHANGEME_RepoName</RepositoryUrl>
+    <RepositoryUrl>https://github.com/Keboo/Keboo.SourceWeaver</RepositoryUrl>
     <!-- If you project has a website set that value here; optionally this can also point to the repo -->
-    <!-- <PackageProjectUrl>https://github.com/CHANGEME_RepoOwner/CHANGEME_RepoName</PackageProjectUrl> -->
+     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
     <PackageReadmeFile>NuGetPackageReadme.md</PackageReadmeFile>
+    <PackageTags>roslyn;source-generator;analyzer</PackageTags>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
   </PropertyGroup>
 

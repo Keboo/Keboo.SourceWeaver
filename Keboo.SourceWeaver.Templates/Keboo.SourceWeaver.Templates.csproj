@@ -1,23 +1,23 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <Version>$(SourceWeaverVersion)</Version>
-    <PackageId>Keboo.SourceWeaver.Templates</PackageId>
-    <PackageType>Template</PackageType>
-    <Title>Keboo.SourceWeaver Templates</Title>
-    <Authors>Keboo</Authors>
-    <Description>Scaffold a C# project using the Keboo.SourceWeaver SDK.</Description>
-    <PackageTags>dotnet-new;templates;roslyn;source-generator;analyzer</PackageTags>
-    <RepositoryUrl>https://github.com/Keboo/Keboo.SourceWeaver</RepositoryUrl>
-    <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <IncludeSymbols>false</IncludeSymbols>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <EnableDefaultItems>false</EnableDefaultItems>
     <NoDefaultExcludes>true</NoDefaultExcludes>
     <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackGeneratorProject</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+
+  <PropertyGroup Label="NuGet">
+    <PackageId>Keboo.SourceWeaver.Templates</PackageId>
+    <PackageType>Template</PackageType>
+    <Title>Keboo.SourceWeaver Templates</Title>
+    <Description>Scaffold a C# project using the Keboo.SourceWeaver SDK.</Description>
+    <PackageTags>$(PackageTags);roslyn;source-generator;analyzer</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <ItemGroup>
