@@ -6,57 +6,49 @@ using Microsoft.CodeAnalysis;
 
 namespace SampleApp.Generators;
 
+[Generator(LanguageNames.CSharp)]
 public class EntityServiceGenerator : AssemblyTypeGenerator
 {
     public override GenerationResult Generate(AssemblyTypeContext context)
     {
-        TypeDefinition? listType = GetTypeDefinition("System.Collections.Generic.List`1");
+        TypeDefinition? listType = context.GetTypeDefinition("System.Collections.Generic.List`1");
         if (listType is null) return GenerationResult.Skip;
 
-        foreach (TypeDefinition type in context.AssemblyTypes)
+        foreach (var type in context.AssemblyTypes.Where(type => type.FullName == "global::SampleApp.DbContext"))
         {
-            if (type.Name == "DbContext")
+            foreach (var property in type.Properties.Where(property => property.PropertyType.OriginalDefinition == listType))
             {
-                foreach (var entityType in type.Properties
-                    .Where(x => x.PropertyType == listType)
-                    .Select(x => x.GenericTypeArguments[0]))
-                {
-                    GenerationOutput output = context.CreateFromCurrent();
-
-                    GenerateService(output, entityType);
-                }
+                GenerationOutput output = context.CreateFromCurrent();
+                output.Namespace = type.Namespace;
+                GenerateService(output, type, property);
             }
         }
 
         return GenerationResult.Success;
     }
 
-    private static void GenerateService(GenerationOutput output, TypeDefinition entityType)
+    private static void GenerateService(GenerationOutput output, TypeDefinition contextType, PropertyDefinition property)
     {
-        string entityName = entityType.Name;
-        string serviceName = $"{entityName}Service";
+        var entityType = property.GenericTypeArguments[0];
+        string serviceName = $"{entityType.Name}Service";
+        output.AddUsing("#nullable enable");
         output.AddNamespaceMember($$"""
             public class {{serviceName}}
             {
-                private readonly DbContext _context;
-                public {{serviceName}}(DbContext context)
+                private readonly {{contextType.FullName}} _context;
+                public {{serviceName}}({{contextType.FullName}} context)
                 {
                     _context = context;
                 }
 
-                public List<{{entityName}}> Get()
+                public {{property.PropertyType.FullName}} Get()
                 {
-                    return _context.{{entityName}}s.ToList();
+                    return new {{property.PropertyType.FullName}}(_context.@{{property.Name}});
                 }
 
-                public {{entityName}} Get(int id)
+                public {{entityType.FullName}}? Get(int id)
                 {
-                    var entity = _context.{{entityName}}s.Find(id);
-                    if (entity == null)
-                    {
-                        return null;
-                    }
-                    return entity;
+                    return _context.@{{property.Name}}.Find(entity => entity.Id == id);
                 }
             }
             """);

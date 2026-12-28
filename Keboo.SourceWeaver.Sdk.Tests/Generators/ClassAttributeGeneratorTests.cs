@@ -33,7 +33,7 @@ public class ClassAttributeGeneratorTests : SourceGeneratorTestBase<ClassTestGen
     public async Task WhenClassAttributeIsApplied_ItGeneratesPartialClassImplementation()
     {
         await TestGenerator("""
-            using static Keboo.SourceWeaver.Sdk.Tests.ClassAttributeGeneratorTests;
+            using static Keboo.SourceWeaver.Sdk.Tests.Generators.ClassAttributeGeneratorTests;
 
             namespace Test;
 

@@ -29,7 +29,7 @@ public abstract class SourceGeneratorTestBase<TGenerator> : UnitTestBase
     {
         fileName = Path.Combine(
             "Keboo.SourceWeaver.Sdk.Tests", 
-            $"Keboo.SourceWeaver.Sdk.Tests.{GetType().Name}+{typeof(TGenerator).Name}", 
+            typeof(TGenerator).FullName!,
             fileName
         );
         return (fileName, SourceText.From(content, Encoding.UTF8, SourceHashAlgorithm.Sha256));

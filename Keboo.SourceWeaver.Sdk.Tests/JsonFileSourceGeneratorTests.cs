@@ -1,3 +1,5 @@
+using Keboo.SourceWeaver.Sdk.Tests.Generators;
+
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Testing;
