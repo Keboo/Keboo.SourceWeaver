@@ -40,7 +40,7 @@ See: https://learn.microsoft.com/visualstudio/msbuild/customize-your-build
     <Description>CHANGEME: A library generated from Keboo's template. https://github.com/Keboo/DotnetTemplates</Description>
     <Copyright>Copyright © 2026-$([System.DateTime]::Now.ToString("yyyy"))</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <!-- The recommended size for the icon is 128x128: https://learn.microsoft.com/nuget/reference/msbuild-targets#packing-an-icon-image-file -->
+    <!-- Both packages use the 128x128 NuGetIcon.png derived from Assets/icon.png. -->
     <PackageIcon>NuGetIcon.png</PackageIcon>
     <RepositoryUrl>https://github.com/CHANGEME_RepoOwner/CHANGEME_RepoName</RepositoryUrl>
     <!-- If you project has a website set that value here; optionally this can also point to the repo -->
