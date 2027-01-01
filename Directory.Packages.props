@@ -33,7 +33,7 @@
     <PackageVersion Include="Scriban" Version="7.2.4" />
     <PackageVersion Include="System.Text.Json" Version="11.0.1" />
     <PackageVersion Include="TUnit" Version="1.95.10" />
-    <PackageVersion Include="TUnit.Assertions" Version="1.95.10" />
+    <PackageVersion Include="TUnit.Assertions" Version="1.96.0" />
     <PackageVersion Include="TUnit.Engine" Version="1.95.10" />
   </ItemGroup>
 </Project>
