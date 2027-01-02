@@ -1,6 +1,7 @@
 ﻿namespace Keboo.SourceWeaver.Sdk.Types;
 
-public class GenerationPropertyContext : GenerationTypeContext
+public class GenerationPropertyContext(BuildProperties buildProperties)
+    : GenerationTypeContext(buildProperties)
 {
     public string PropertyAccessModifier { get; init; } = "";
     public string PropertyName { get; init; } = "";

@@ -6,9 +6,9 @@ public class AssemblyTypeContext : GenerationContext
 {
     private readonly Compilation? _compilation;
 
-    public AssemblyTypeContext() { }
+    public AssemblyTypeContext(BuildProperties buildProperties) : base(buildProperties) { }
 
-    internal AssemblyTypeContext(Compilation compilation) => _compilation = compilation;
+    internal AssemblyTypeContext(BuildProperties buildProperties, Compilation compilation) : base(buildProperties) => _compilation = compilation;
 
     public IEnumerable<TypeDefinition> AssemblyTypes { get; set; } = [];
 

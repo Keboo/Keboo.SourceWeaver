@@ -6,8 +6,19 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <EnableTemplateGreetingGenerator>true</EnableTemplateGreetingGenerator>
+    <TemplateGreetingName>SourceWeaver</TemplateGreetingName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <CompilerVisibleProperty Include="EnableTemplateGreetingGenerator" />
+    <CompilerVisibleProperty Include="TemplateGreetingName" />
+  </ItemGroup>
+
   <ItemGroup>
     <AdditionalFiles Include="Models.json;Models.jsonl" />
+    <PackageReference Include="Scriban" Condition="'$(IncludeOptionalDependency)' != 'false'" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,11 +1,12 @@
 using System.Text.Json;
 
 using Keboo.SourceWeaver.Generators;
+using Keboo.SourceWeaver.Sdk.Generators;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
-namespace Keboo.SourceWeaver.Sdk.Tests;
+namespace Keboo.SourceWeaver.Sdk.Tests.Generators;
 
 public class JsonGeneratorSupportTests : UnitTestBase
 {

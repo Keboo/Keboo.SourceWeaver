@@ -6,7 +6,7 @@ using System.Text.Json;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 
-namespace Keboo.SourceWeaver.Sdk
+namespace Keboo.SourceWeaver.Sdk.Generators
 {
     internal abstract class JsonRecordSourceGenerator<TRoot> : AdditionalFilesSourceGenerator
     {
@@ -28,7 +28,12 @@ namespace Keboo.SourceWeaver.Sdk
         private protected void GenerateRecord(SourceProductionContext context, string content, Location location, string description) =>
             GenerateRecord(context, content, location, description, ordinal: 0);
 
-        private protected void GenerateRecord(SourceProductionContext context, string content, Location location, string description, int ordinal)
+        private protected void GenerateRecord(SourceProductionContext context, string content, Location location, string description, int ordinal) =>
+            GenerateRecord(context, content, location, description, ordinal, null);
+
+        private protected void GenerateRecord(
+            SourceProductionContext context, string content, Location location, string description,
+            int ordinal = 0, GenerationFileContext? fileContext = null)
         {
             context.CancellationToken.ThrowIfCancellationRequested();
 
@@ -48,7 +53,14 @@ namespace Keboo.SourceWeaver.Sdk
                 return;
             }
 
-            GenerateInput(context, record, location, Generate, ordinal);
+            if (fileContext is null)
+            {
+                GenerateInput(context, record, location, Generate, ordinal);
+            }
+            else
+            {
+                GenerateFileInput(fileContext, record, location, Generate, ordinal);
+            }
         }
 
         private protected static void ReportInvalidJson(SourceProductionContext context, Location location, string description, JsonException exception) =>

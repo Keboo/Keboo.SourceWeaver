@@ -1,6 +1,7 @@
 ﻿using System.Text.Json.Serialization;
 
 using Keboo.SourceWeaver.Sdk;
+using Keboo.SourceWeaver.Sdk.Generators;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;

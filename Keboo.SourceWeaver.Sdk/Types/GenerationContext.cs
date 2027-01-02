@@ -2,9 +2,14 @@
 
 namespace Keboo.SourceWeaver.Sdk.Types;
 
-public class GenerationContext
+public class GenerationContext(BuildProperties buildProperties)
 {
     public NamespaceDefinition? Namespace { get; init; }
+
+    internal BuildProperties BuildProperties { get; } = buildProperties;
+
+    /// <summary>Reads a compiler-visible MSBuild property by name, or returns null if it is unavailable.</summary>
+    public string? GetBuildProperty(string name) => BuildProperties.Get(name);
 
     private readonly List<GenerationOutput> _generatedOutputs = [];
     private GenerationOutput? _output;
