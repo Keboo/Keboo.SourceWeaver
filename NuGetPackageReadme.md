@@ -1,5 +1,35 @@
 # Keboo.SourceWeaver.Sdk
 
+## Read MSBuild properties or add a generator toggle
+
+Every SourceWeaver generation context supports `context.GetBuildProperty("MyGeneratorLabel")`.
+Declare each property with `CompilerVisibleProperty` in the project **using** the generator;
+the lookup returns `null` if the property is not visible to the compiler.
+
+To let consumers disable a generator, check the property in your `Generate` override:
+
+```csharp
+if (bool.TryParse(context.GetBuildProperty("EnableMyGenerator"), out bool enabled) && !enabled)
+{
+    return GenerationResult.Skip;
+}
+```
+
+```xml
+<PropertyGroup>
+  <EnableMyGenerator>false</EnableMyGenerator>
+  <MyGeneratorLabel>Generated models</MyGeneratorLabel>
+</PropertyGroup>
+<ItemGroup>
+  <CompilerVisibleProperty Include="EnableMyGenerator" />
+  <CompilerVisibleProperty Include="MyGeneratorLabel" />
+</ItemGroup>
+```
+
+Only `false` (case-insensitive) opts out. This works with attribute, assembly, dependency,
+additional-file, JSON, and JSON Lines generators. Read settings in the context-based `Generate`
+override, not in the legacy overloads that take `SourceProductionContext`.
+
 ## Generate source from an attribute
 
 Derive from `ClassAttributeGenerator<TAttribute>` or `PropertyAttributeGenerator<TAttribute>` and
@@ -28,7 +58,7 @@ discard the output. An empty default output (including one with only `using` dir
 
 ## Generate source from an additional file
 
-Derive from `AdditionalFilesSourceGenerator` and override
+Derive from `Keboo.SourceWeaver.Sdk.Generators.AdditionalFilesSourceGenerator` and override
 `protected GenerationResult Generate(GenerationFileContext context)`. Use `context.Path` and
 `context.Text` to read the input and the same `context.Output` API to build the source.
 Return `GenerationResult.Success` to emit it or `GenerationResult.Skip` to discard it.
@@ -54,6 +84,28 @@ Set `output.Namespace` if the generated code belongs in a namespace; the assembl
 single namespace. Outputs receive distinct default hint names; set `output.HintName` to supply
 your own unique name. Empty outputs and `GenerationResult.Skip` emit nothing.
 See the [entity service generator](SampleApp.Generators/EntityServiceGenerator.cs) for a complete example.
+
+## Generate source when a dependency is referenced
+
+Derive from `DependencySourceGenerator` and register the concrete generator with
+`[Generator(LanguageNames.CSharp)]`. Pass the simple **assembly name**, not the NuGet package ID.
+The gate matches references available to the consumer's compiler, including transitive references.
+Optional `minimumVersion` (inclusive) and `maximumVersionExclusive` bounds compare assembly
+versions (`System.Version`), not NuGet package versions.
+
+The [sample greeting generator](SampleApp.Generators/TemplateGreetingGenerator.cs) uses Scriban
+assembly versions `[7.0.0.0, 8.0.0.0)` and checks `EnableTemplateGreetingGenerator`.
+The derived `Generate(DependencyGenerationContext)` receives the matched `context.Assembly` and
+reads the greeting name with
+`context.GetBuildProperty("TemplateGreetingName")`.
+Write to `context.Output` and return `GenerationResult.Success` to emit a file.
+
+Run `dotnet run --project SampleApp` to see the generated greeting. Add
+`-p:TemplateGreetingName=Reader` to change it, `-p:EnableTemplateGreetingGenerator=false` to
+disable the generator, or `-p:IncludeOptionalDependency=false` to omit the Scriban reference.
+The sample still runs without the greeting when generation is skipped. To inspect
+`TemplateGreetingGenerator.g.cs`, build with `-p:EmitCompilerGeneratedFiles=true`; use a fresh
+`CompilerGeneratedFilesOutputPath` under `obj` for each comparison to avoid stale output.
 
 ## Generate source from JSON or JSON Lines
 

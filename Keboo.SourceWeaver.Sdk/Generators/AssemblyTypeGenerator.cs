@@ -32,9 +32,11 @@ public abstract class AssemblyTypeGenerator : IIncrementalGenerator
             .Where(static item => item is not null)
             .Collect()
             .Combine(context.CompilationProvider)
+            .Combine(context.AnalyzerConfigOptionsProvider)
             .SelectMany((input, token) =>
             {
-                var (items, compilation) = input;
+                var ((items, compilation), options) = input;
+
                 var types = new List<TypeDefinition>();
                 var seen = new HashSet<ITypeSymbol>(SymbolEqualityComparer.Default);
                 foreach (var item in items)
@@ -47,7 +49,8 @@ public abstract class AssemblyTypeGenerator : IIncrementalGenerator
                     }
                 }
 
-                AssemblyTypeContext assemblyContext = new(compilation)
+                var buildProperties = new BuildProperties(options.GlobalOptions);
+                AssemblyTypeContext assemblyContext = new(buildProperties, compilation)
                 {
                     AssemblyTypes = types
                 };

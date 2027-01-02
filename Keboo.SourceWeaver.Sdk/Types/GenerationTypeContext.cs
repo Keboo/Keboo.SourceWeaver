@@ -3,7 +3,8 @@
 namespace Keboo.SourceWeaver.Sdk.Types;
 
 
-public class GenerationTypeContext : GenerationContext
+public class GenerationTypeContext(BuildProperties buildProperties)
+    : GenerationContext(buildProperties)
 {
     public required TypeDefinition Type { get; init; }
 

@@ -8,14 +8,23 @@ using System.Text.Json;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 
-namespace Keboo.SourceWeaver.Sdk
+namespace Keboo.SourceWeaver.Sdk.Generators
 {
     internal abstract class JsonFileSourceGenerator<TRoot> : JsonRecordSourceGenerator<TRoot>
     {
         protected override Func<AdditionalText, bool> AdditionalFileSelector { get; } = file =>
             string.Equals(Path.GetExtension(file.Path), ".json", StringComparison.OrdinalIgnoreCase);
 
-        protected sealed override void Generate(SourceProductionContext context, string path, SourceText text)
+        protected override GenerationResult Generate(GenerationFileContext context)
+        {
+            GenerateFile(context.ProductionContext, context.Path, context.Text, context);
+            return GenerationResult.Success;
+        }
+
+        protected sealed override void Generate(SourceProductionContext context, string path, SourceText text) =>
+            GenerateFile(context, path, text, null);
+
+        private void GenerateFile(SourceProductionContext context, string path, SourceText text, GenerationFileContext? fileContext)
         {
             context.CancellationToken.ThrowIfCancellationRequested();
 
@@ -42,13 +51,13 @@ namespace Keboo.SourceWeaver.Sdk
                     int index = 0;
                     foreach (var element in document.RootElement.EnumerateArray())
                     {
-                        GenerateRecord(context, element.GetRawText(), location, $"record at index {index}", index);
+                        GenerateRecord(context, element.GetRawText(), location, $"record at index {index}", index, fileContext);
                         index++;
                     }
                 }
                 else
                 {
-                    GenerateRecord(context, document.RootElement.GetRawText(), location, "record");
+                    GenerateRecord(context, document.RootElement.GetRawText(), location, "record", fileContext: fileContext);
                 }
             }
         }

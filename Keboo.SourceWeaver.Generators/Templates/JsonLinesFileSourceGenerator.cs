@@ -6,14 +6,23 @@ using System.IO;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 
-namespace Keboo.SourceWeaver.Sdk
+namespace Keboo.SourceWeaver.Sdk.Generators
 {
     internal abstract class JsonLinesFileSourceGenerator<TRoot> : JsonRecordSourceGenerator<TRoot>
     {
         protected override Func<AdditionalText, bool> AdditionalFileSelector { get; } = file =>
             string.Equals(Path.GetExtension(file.Path), ".jsonl", StringComparison.OrdinalIgnoreCase);
 
-        protected sealed override void Generate(SourceProductionContext context, string path, SourceText text)
+        protected override GenerationResult Generate(GenerationFileContext context)
+        {
+            GenerateFile(context.ProductionContext, context.Path, context.Text, context);
+            return GenerationResult.Success;
+        }
+
+        protected sealed override void Generate(SourceProductionContext context, string path, SourceText text) =>
+            GenerateFile(context, path, text, null);
+
+        private void GenerateFile(SourceProductionContext context, string path, SourceText text, GenerationFileContext? fileContext)
         {
             foreach (var line in text.Lines)
             {
@@ -21,7 +30,7 @@ namespace Keboo.SourceWeaver.Sdk
                 var content = line.ToString();
                 if (!string.IsNullOrWhiteSpace(content))
                 {
-                    GenerateRecord(context, content, GetLocation(path, text, line.Span), "record");
+                    GenerateRecord(context, content, GetLocation(path, text, line.Span), "record", fileContext: fileContext);
                 }
             }
         }

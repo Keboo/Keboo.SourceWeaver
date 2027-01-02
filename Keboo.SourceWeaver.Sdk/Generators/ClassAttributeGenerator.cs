@@ -15,11 +15,11 @@ public abstract class ClassAttributeGenerator<TAttribute> :
     protected override bool IsTargetNode(SyntaxNode node, CancellationToken token)
         => node is ClassDeclarationSyntax;
 
-    protected override GenerationTypeContext? GetGenerationContext(GeneratorAttributeSyntaxContext ctx, CancellationToken token)
+    protected override GenerationTypeContext? GetGenerationContext(GeneratorAttributeSyntaxContext ctx, BuildProperties buildProperties, CancellationToken token)
     {
         if (ctx.TargetSymbol is ITypeSymbol typeSymbol)
         {
-            return new GenerationTypeContext
+            return new GenerationTypeContext(buildProperties)
             {
                 Namespace = new NamespaceDefinition(typeSymbol.ContainingNamespace),
                 Type = new TypeDefinition(typeSymbol)

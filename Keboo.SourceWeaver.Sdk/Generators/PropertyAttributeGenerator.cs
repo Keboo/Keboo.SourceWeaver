@@ -16,13 +16,13 @@ public abstract class PropertyAttributeGenerator<TAttribute> :
     protected override bool IsTargetNode(SyntaxNode node, CancellationToken token)
         => node is PropertyDeclarationSyntax;
 
-    protected override GenerationPropertyContext? GetGenerationContext(GeneratorAttributeSyntaxContext ctx, CancellationToken token)
+    protected override GenerationPropertyContext? GetGenerationContext(GeneratorAttributeSyntaxContext ctx, BuildProperties buildProperties, CancellationToken token)
     {
         if (ctx.TargetSymbol is IPropertySymbol propertySymbol)
         {
             INamedTypeSymbol containingType = propertySymbol.ContainingType;
 
-            return new GenerationPropertyContext
+            return new GenerationPropertyContext(buildProperties)
             {
                 Namespace = new NamespaceDefinition(containingType.ContainingNamespace),
                 Type = new TypeDefinition(containingType),

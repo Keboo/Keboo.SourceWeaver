@@ -13,12 +13,13 @@ public class GenerationContext<TInput>
     private readonly int _ordinal;
     private GenerationOutput? _output;
 
-    internal GenerationContext(SourceProductionContext context, TInput input, Location location, int ordinal)
+    internal GenerationContext(SourceProductionContext context, TInput input, Location location, int ordinal, BuildProperties buildProperties)
     {
         ProductionContext = context;
         Input = input;
         Location = location;
         _ordinal = ordinal;
+        BuildProperties = buildProperties;
     }
 
     public TInput Input { get; }
@@ -26,6 +27,10 @@ public class GenerationContext<TInput>
     public string Path => Location.GetLineSpan().Path;
     public CancellationToken CancellationToken => ProductionContext.CancellationToken;
     public SourceProductionContext ProductionContext { get; }
+    internal BuildProperties BuildProperties { get; }
+
+    /// <summary>Reads a compiler-visible MSBuild property by name, or returns null if it is unavailable.</summary>
+    public string? GetBuildProperty(string name) => BuildProperties.Get(name);
 
     public void ReportDiagnostic(Diagnostic diagnostic) => ProductionContext.ReportDiagnostic(diagnostic);
 
@@ -51,8 +56,8 @@ public class GenerationContext<TInput>
 
 public sealed class GenerationFileContext : GenerationContext<SourceText>
 {
-    internal GenerationFileContext(SourceProductionContext context, SourceText text, Location location)
-        : base(context, text, location, ordinal: 0) { }
+    internal GenerationFileContext(SourceProductionContext context, SourceText text, Location location, BuildProperties buildProperties)
+        : base(context, text, location, ordinal: 0, buildProperties) { }
 
     public SourceText Text => Input;
 }

@@ -1,12 +1,12 @@
-using Keboo.SourceWeaver.Sdk.Tests.Generators;
+using Keboo.SourceWeaver.Sdk.Generators;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Testing;
 using Microsoft.CodeAnalysis.Text;
 
-using static Keboo.SourceWeaver.Sdk.Tests.JsonLinesFileSourceGeneratorTests;
+using static Keboo.SourceWeaver.Sdk.Tests.Generators.JsonLinesFileSourceGeneratorTests;
 
-namespace Keboo.SourceWeaver.Sdk.Tests;
+namespace Keboo.SourceWeaver.Sdk.Tests.Generators;
 
 internal class JsonLinesFileSourceGeneratorTests : SourceGeneratorTestBase<ClassGenerator>
 {

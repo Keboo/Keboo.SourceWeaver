@@ -19,7 +19,7 @@ public abstract class AttributeGenerator<TAttribute, TContext> : IIncrementalGen
 
     public abstract GenerationResult Generate(TContext context);
 
-    protected abstract TContext? GetGenerationContext(GeneratorAttributeSyntaxContext ctx, CancellationToken token);
+    protected abstract TContext? GetGenerationContext(GeneratorAttributeSyntaxContext ctx, BuildProperties buildProperties, CancellationToken token);
 
     protected abstract bool IsTargetNode(SyntaxNode node, CancellationToken token);
 
@@ -29,17 +29,22 @@ public abstract class AttributeGenerator<TAttribute, TContext> : IIncrementalGen
             .ForAttributeWithMetadataName(
                 GetAttributeFullName(),
                 IsTargetNode,
-                GetGenerationContext)
-            .Where(static item => item is not null)
-            .SelectMany((item, _) =>
+                static (target, _) => target)
+            .Combine(context.AnalyzerConfigOptionsProvider)
+            .SelectMany((input, token) =>
             {
-                if (Generate(item!) is { IsSuccess: true })
+                var (target, options) = input;
+                var buildProperties = new BuildProperties(options.GlobalOptions);
+                if (GetGenerationContext(target, buildProperties, token) is not { } item)
+                {
+                    return [];
+                }
+                if (Generate(item) is { IsSuccess: true })
                 {
                     var rv = ImmutableArray.CreateBuilder<GenerationOutputResult>();
+                    string hintName = GetOutputHintName(item);
 
-                    string hintName = GetOutputHintName(item!);
-
-                    foreach(var outputItem in item!.GeneratedOutputs)
+                    foreach(var outputItem in item.GeneratedOutputs)
                     {
                         IndentingStringBuilder sb = new();
                         outputItem.WriteOutput(sb);

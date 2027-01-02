@@ -11,7 +11,7 @@ public sealed class JsonGeneratorSupportSourceGenerator : IIncrementalGenerator
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
         var hasRequiredTypes = context.CompilationProvider.Select(static (compilation, _) =>
-            compilation.GetTypeByMetadataName("Keboo.SourceWeaver.Sdk.AdditionalFilesSourceGenerator") is not null &&
+            compilation.GetTypeByMetadataName("Keboo.SourceWeaver.Sdk.Generators.AdditionalFilesSourceGenerator") is not null &&
             compilation.GetTypeByMetadataName("Microsoft.CodeAnalysis.SourceProductionContext") is not null &&
             compilation.GetTypeByMetadataName("System.Text.Json.JsonSerializer") is not null &&
             compilation.GetTypeByMetadataName("System.Text.Json.JsonDocument") is not null);

@@ -9,7 +9,7 @@
   <ItemGroup>
     <Using Include="Keboo.SourceWeaver.Sdk"/>
   </ItemGroup>
-  
+
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
     <PackageReference Include="System.Text.Json" />
